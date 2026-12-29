@@ -60,7 +60,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { businesses, local } = await getDiscoveryCatalog();
+  // Do not freeze any business records into the public build. The picker loads them on demand.
+  const { businesses, local } = process.env.NODE_ENV === "development"
+    ? await getDiscoveryCatalog() : { businesses: [], local: false };
   return (
     <html
       lang="fa"
