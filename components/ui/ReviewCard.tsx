@@ -25,30 +25,22 @@ export function ReviewCard({ review }: { review: Review }) {
     >
       <div className="flex flex-row items-center justify-between gap-3 min-w-0">
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <Link
-            href={`/users/${r.user.username || r.user.id}`}
-            className="relative w-12 h-12 rounded-full flex items-center justify-center text-white text-base font-bold shrink-0 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45),0_0_24px_-4px_var(--avatar-glow,rgba(255,122,142,0.35))] hover:scale-105 transition-transform duration-200 cursor-pointer"
-            style={{ background: r.user.color, ["--avatar-glow" as string]: r.user.color }}
+          <span
+            className="grid size-12 shrink-0 place-items-center rounded-full text-base font-bold text-white"
+            style={{ backgroundColor: r.user.color }} aria-hidden
           >
             {r.user.initial}
-            <span
-              className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-mint text-[#06231b] grid place-items-center shadow-[0_0_0_2px_#161e27,0_0_10px_rgba(91,230,178,0.7)]"
-              aria-label="کاربر تایید شده"
-              title="کاربر تایید شده"
-            >
-              <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" aria-hidden>
-                <path d="M2.5 6.2l2.4 2.3 4.6-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </Link>
+          </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Link
-                href={`/users/${r.user.username || r.user.id}`}
-                className="text-[0.95rem] font-semibold text-strong whitespace-nowrap overflow-hidden text-ellipsis hover:text-mint transition-colors cursor-pointer"
-              >
-                {r.user.name}
-              </Link>
+              {r.user.id && r.user.id !== "unknown" ? (
+                <Link
+                  href={`/users/${encodeURIComponent(r.user.username || r.user.id)}`}
+                  className="truncate text-[0.95rem] font-semibold text-strong hover:text-mint"
+                >
+                  {r.user.name}
+                </Link>
+              ) : <span className="truncate font-semibold text-strong">{r.user.name}</span>}
               {r.verified && (
                 <span
                   className="inline-flex items-center gap-1 rounded-full border border-mint/35 bg-mint/10 px-2 py-0.5 text-[0.68rem] font-bold text-mint shrink-0 shadow-[0_0_10px_rgba(91,230,178,0.2)]"

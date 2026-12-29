@@ -14,9 +14,11 @@ let client: SupabaseClient | undefined;
 export function supabaseAdmin(): SupabaseClient {
   if (client) return client;
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  // Keep the URL paired with its runtime Worker key. A direct NEXT_PUBLIC_
+  // reference would freeze the build machine's address into previews.
+  const url: unknown = Reflect.get(process.env, "NEXT_PUBLIC_SUPABASE_URL");
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
+  if (typeof url !== "string" || !url || !serviceKey) {
     throw new Error(
       "Supabase env missing — set NEXT_PUBLIC_SUPABASE_URL and " +
         "SUPABASE_SERVICE_ROLE_KEY in .env.local",

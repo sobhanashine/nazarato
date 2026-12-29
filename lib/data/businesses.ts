@@ -65,7 +65,7 @@ export type Business = {
 /** A review as authored — `shop` is attached on read (see `getBusiness`). */
 type RawReview = {
   id: string;
-  user: { name: string; initial: string; color: string };
+  user: { id?: string; name: string; initial: string; color: string };
   rating: Rating;
   date: string;
   text: string;
@@ -120,31 +120,17 @@ export function averageLabel(reviews: RawReview[]): string {
 }
 
 /** Attach the parent business as `shop` so the row renders in `<ReviewCard />`. */
-export function toReviews(detail: BusinessDetail): Review[] {
+export function toReviews(detail: BusinessDetail, kind: "company" | "shop" = "company"): Review[] {
   return detail.reviews.map((r) => {
-    const mockMap: Record<string, { id: string; username: string }> = {
-      "سارا احمدی": { id: "user-mock-1", username: "sara_ahmadi" },
-      "نیلوفر حسینی": { id: "user-mock-2", username: "niloofar_h" },
-      "زهرا موسوی": { id: "user-mock-3", username: "zahra_m" },
-      "علی کریمی": { id: "user-mock-4", username: "ali_k" },
-      "محمد رضایی": { id: "user-mock-5", username: "mohammad_r" },
-      "رضا جعفری": { id: "user-mock-6", username: "reza_j" },
-    };
-
-    const mockUser = mockMap[r.user.name];
-    const userId = mockUser ? mockUser.id : `mock-user-${r.user.name.replace(/\s+/g, "-")}`;
-    const username = mockUser ? mockUser.username : null;
-
     return {
       id: r.id,
       user: {
-        id: userId,
+        id: r.user.id ?? "",
         name: r.user.name,
         initial: r.user.initial,
         color: r.user.color,
-        username,
       },
-      shop: { name: detail.name, href: `/company/${detail.slug}` },
+      shop: { name: detail.name, href: `/${kind}/${detail.slug}` },
       date: r.date,
       rating: r.rating,
       text: r.text,
@@ -360,6 +346,7 @@ export async function getBusiness(
     `)
     .eq("business_id", b.id)
     .eq("status", "published")
+    .eq("origin_kind", "first_party")
     .order("created_at", { ascending: false });
 
   if (rError) {
@@ -406,6 +393,7 @@ export async function getBusiness(
     return {
       id: r.id,
       user: {
+        id: r.author?.id,
         name: author.display_name,
         initial: author.display_name.charAt(0) || "ک",
         color: author.avatar_color || "#3B82F6",

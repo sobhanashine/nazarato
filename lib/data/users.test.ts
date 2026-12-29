@@ -163,3 +163,9 @@ describe("Users Data Layer Settings Updates", () => {
   });
 });
 
+
+it("does not create a public identity when a fixture handle is missing", async () => {
+  const mock = supabaseAdmin() as unknown as { then: ReturnType<typeof vi.fn> };
+  mock.then.mockImplementation((resolve: (result: unknown) => void) => resolve({ data: null, error: null }));
+  expect(await getUserByUsername("sara_ahmadi")).toBeNull();
+});

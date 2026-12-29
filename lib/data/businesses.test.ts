@@ -137,3 +137,15 @@ describe("getBusinessesByCategory", () => {
     expect(result.total).toBe(0);
   });
 });
+
+it("retains a real author identity even when a name matches an old fixture", async () => {
+  const { toReviews } = await import("./businesses");
+  const user = { id: "real-id", name: "سارا احمدی", color: "#123456", initial: "س" };
+  const reviews = toReviews({
+    name: "کافه", slug: "cafe", color: "#123456", initial: "ک", verified: false, claimed: false,
+    category: "کافه", city: "رشت", description: "", contact: {}, info: [], similar: [],
+    reviews: [{ id: "rev", rating: 4, text: "تجربهٔ آزمایشی", user, date: "امروز" }],
+  });
+  expect(reviews[0].user.id).toBe("real-id");
+  expect(reviews[0].user.username).toBeFalsy();
+});

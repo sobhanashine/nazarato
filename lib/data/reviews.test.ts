@@ -217,3 +217,21 @@ describe("getUserReviews", () => {
   });
 });
 
+
+describe("public review provenance", () => {
+  it.each(["all", "author"])("filters the %s feed before results or counts leave the DB", async feed => {
+    const db = supabaseAdmin() as unknown as Record<"select" | "eq" | "in" | "then", ReturnType<typeof vi.fn>>;
+    vi.clearAllMocks();
+    db.then.mockImplementation((resolve: (result: unknown) => void) => resolve({ data: [], count: 0 }));
+    if (feed === "all") await getReviewsFromDb();
+    else await getUserReviews("user-abc");
+    expect(db.eq).toHaveBeenCalledWith("origin_kind", "first_party");
+    expect(db.eq).toHaveBeenCalledWith("status", "published");
+    expect(db.in).toHaveBeenCalledWith("business.status", ["active", "merged"]);
+    expect(db.eq).toHaveBeenCalledWith("business.business_sources.status", "approved");
+    expect(db.select.mock.calls[0][0]).toMatch(/business:businesses!inner[\s\S]*business_sources!inner/);
+  });
+  it("does not turn a sample author id into a real review", async () => {
+    expect(await getUserReviews("user-mock-1")).toEqual([]);
+  });
+});
