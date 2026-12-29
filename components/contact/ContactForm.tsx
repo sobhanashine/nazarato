@@ -1,12 +1,12 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { validEmail } from "@/app/contact/validation";
 import { submitContact } from "@/app/contact/actions";
 import { SendIcon } from "@/components/icons";
 
 type Field = "name" | "email" | "subject" | "message";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MESSAGE_MAX = 2000;
 
 const fa = (n: number) => n.toLocaleString("fa-IR");
@@ -21,7 +21,7 @@ function validateField(field: Field, value: string): string | null {
       return null;
     case "email":
       if (v.length === 0) return "ایمیل الزامی است";
-      if (!EMAIL_RE.test(v)) return "فرمت نامعتبر";
+      if (!validEmail(v)) return "فرمت نامعتبر";
       return null;
     case "subject":
       if (v.length > 120) return "بیش از حد مجاز";

@@ -6,7 +6,7 @@ import nextConfig from "../next.config";
 import { blogPosts } from "@/lib/data/blog-posts";
 
 describe("reviewed public pages", () => {
-  const paths = ["/", "/about", "/contact", "/for-business", "/blog",
+  const paths = ["/", "/about", "/contact", "/for-business", "/compare-cafes", "/blog",
     ...blogPosts.map(post => "/blog/" + post.slug)];
   it("only submits reviewed pages, with no synthetic freshness", () => {
     expect(sitemap()).toEqual(paths.map(path => ({ url: "https://nazarato.ir" + path })));

@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
 import { ReviewCard } from "@/components/ui/ReviewCard";
 import { HIDE_SCROLL } from "@/components/ui/styles";
-import { getReviewsFromDb, recentReviews } from "@/lib/data/reviews";
+import { getReviewsFromDb } from "@/lib/data/reviews";
 import { getSession } from "@/lib/auth/session";
 
 export async function RecentReviews({ cafes }: { cafes?: Business[] } = {}) {
@@ -14,7 +14,7 @@ export async function RecentReviews({ cafes }: { cafes?: Business[] } = {}) {
   if (cafes === undefined) {
     const viewer = await getSession();
     const { reviews } = await getReviewsFromDb({ sort: "newest", page: 1, limit: 6, viewerId: viewer?.id });
-    list = reviews.length > 0 ? reviews : recentReviews;
+    list = reviews;
   }
 
   return (

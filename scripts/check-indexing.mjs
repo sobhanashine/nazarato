@@ -79,6 +79,15 @@ for (const path of reviewed) {
       assert.equal(data[0]?.["@type"], path === "/" ? "WebSite" : "Article");
       assert.doesNotMatch(JSON.stringify(data), /aggregateRating|ratingValue|reviewCount/);
     }
+    if (path === "/for-business") {
+      assert.match(body, /name="consent"/);
+      assert.match(body, /name="allowLink"/);
+      assert.match(body, /ثبت شعبه برای بررسی/);
+    }
+    if (path === "/compare-cafes") {
+      assert.match(body, /حداقل سفارش کل میز/);
+      assert.match(body, /نتیجهٔ مقایسه/);
+    }
     if (path === "/" || path === "/blog/rasht-cafe-budget") assert.match(body, /بودجهٔ کل/);
   });
 }
@@ -109,6 +118,13 @@ await check("/categories/food?sort=newest&sub=%DA%A9%D8%A7%D9%81%D9%87&page=2", 
   noindex(response, body);
   const links = [...body.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attribute(tag, "href")?.replaceAll("&amp;", "&"));
   assert.ok(links.some(href => href?.startsWith("/categories/food?sort=newest&sub=") && !href.includes("page=")), "subcategory links must preserve sort and reset pagination");
+});
+
+await check("/reviews", (response, body) => {
+  document(response, body);
+  noindex(response, body);
+  assert.doesNotMatch(body, /user-mock-|mock-user-|تجربه‌های واقعی خریداران/);
+  assert.match(body, /تجربه‌های منتشرشده/);
 });
 
 for (const path of ["/search", "/blog/best-iranian-brands-1403", "/blog/importance-of-customer-reviews", "/privacy", "/terms"]) {

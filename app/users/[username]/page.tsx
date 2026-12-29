@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
@@ -13,14 +14,23 @@ import { getSession } from "@/lib/auth/session";
 
 type Params = { username: string };
 
+// Only a visible, source-backed review makes an author public, including in metadata.
+const reviewer = cache(async (username: string) => {
+  if (!username || username.length > 160 || /[\/\s]/u.test(username)) return null;
+  const user = await getUserByUsername(username);
+  if (!user || !user.public_profile) return null;
+  const viewer = await getSession();
+  const reviews = await getUserReviews(user.id, viewer?.id);
+  return reviews.length ? { user, reviews } : null;
+});
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { username } = await params;
-  const decodedUsername = decodeURIComponent(username);
-  const user = await getUserByUsername(decodedUsername);
+  const user = (await reviewer(username))?.user;
   if (!user) return { title: "کاربر – نظراتو" };
   return {
     title: `پروفایل ${user.display_name} – نظراتو`,
@@ -39,32 +49,15 @@ export default async function UserProfilePage({
   params: Promise<Params>;
 }) {
   const { username } = await params;
-  const decodedUsername = decodeURIComponent(username);
-
-  const [user, viewer] = await Promise.all([
-    getUserByUsername(decodedUsername),
-    getSession(),
-  ]);
-  // Treat a profile hidden by its owner the same as a non-existent one — never
-  // leak existence to outsiders. The owner themselves can still see it via
-  // `/profile`.
-  if (!user || (user.public_profile === false && viewer?.id !== user.id)) {
-    notFound();
-  }
-
-  const reviews = await getUserReviews(user.id, viewer?.id);
+  const profile = await reviewer(username);
+  if (!profile) notFound();
+  const { user, reviews } = profile;
 
   const initial = user.display_name.trim().charAt(0) || "؟";
   const joined = new Date(user.created_at);
   const memberSince = `${joined.toLocaleDateString("fa-IR", {
     month: "long",
   })} ${joined.toLocaleDateString("fa-IR", { year: "numeric" })}`;
-
-  const stats = [
-    { key: "reviews", label: "نظرات", value: user.reviews_count ?? reviews.length },
-    { key: "helpful", label: "مفید بود", value: user.helpful_votes_received ?? 0 },
-    { key: "reputation", label: "امتیاز اعتبار", value: user.reputation_score ?? 0 },
-  ] as const;
 
   return (
     <>
@@ -115,42 +108,14 @@ export default async function UserProfilePage({
               </div>
             </section>
 
-            {/* Stats */}
-            <section
-              className="grid grid-cols-3 gap-3"
-              aria-label="آمار فعالیت کاربر"
-            >
-              {stats.map((s) => (
-                <div
-                  key={s.key}
-                  className={`${GLASS} flex flex-col items-center gap-1 p-4 text-center`}
-                >
-                  <span className="text-[1.4rem] font-black tabular-nums text-strong sm:text-[1.7rem]">
-                    {faNum(s.value)}
-                  </span>
-                  <span className="text-[0.75rem] text-muted sm:text-[0.8rem]">
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </section>
-
             {/* Published Reviews Feed */}
             <section className="flex flex-col gap-4">
               <h2 className="text-[1.05rem] font-extrabold text-strong border-b border-glass-border pb-2">
                 نظرات منتشر شده ({faNum(reviews.length)})
               </h2>
-              {reviews.length > 0 ? (
-                <div className="flex flex-col gap-4">
-                  {reviews.map((r) => (
-                    <ReviewCard key={r.id} review={r} />
-                  ))}
-                </div>
-              ) : (
-                <div className={`${GLASS} p-8 text-center`}>
-                  <p className="text-sm text-muted">این کاربر هنوز هیچ نظری منتشر نکرده است.</p>
-                </div>
-              )}
+              <div className="flex flex-col gap-4">
+                {reviews.map(r => <ReviewCard key={r.id} review={r} />)}
+              </div>
             </section>
           </div>
         </main>

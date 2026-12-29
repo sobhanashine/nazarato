@@ -3,6 +3,7 @@ import reviewed from "./indexable.json";
 
 export const SITE_URL = "https://nazarato.ir";
 export const BUDGET_PATH = "/blog/rasht-cafe-budget";
+export const COMPARE_PATH = "/compare-cafes";
 export const GUIDE_PATH = "/blog/golsar-cafe-guide";
 
 // An optional external blog cannot inherit the repository's editorial approval.

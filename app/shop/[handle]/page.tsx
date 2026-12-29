@@ -63,7 +63,7 @@ export default async function ShopPage({
         <main>
           <ShopProfile
             business={shop}
-            reviews={toReviews(shop)}
+            reviews={toReviews(shop, "shop")}
             stats={stats}
             averageLabel={avgLabel}
             similar={similar}

@@ -4,7 +4,7 @@ import { CafeBudget } from "@/components/blog/CafeBudget";
 import { GuideLinks } from "@/components/blog/GuideLinks";
 import { Container } from "@/components/ui/Container";
 import { blogPosts } from "@/lib/data/blog-posts";
-import { GUIDE_PATH, BUDGET_PATH } from "@/lib/site";
+import { GUIDE_PATH, COMPARE_PATH } from "@/lib/site";
 import { BTN_PRIMARY } from "@/components/ui/styles";
 
 export function CafeHome() {
@@ -25,11 +25,11 @@ export function CafeHome() {
             قیمت‌ها را از منوی کافه بردار. حساب میز به تو می‌گوید با بودجه‌ای که داری، هر نفر چقدر می‌تواند سفارش بدهد.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href={GUIDE_PATH} className={BTN_PRIMARY + " min-h-12 px-5 text-sm"}>
-              انتخاب کافه در گلسار <ArrowLeftIcon className="size-4" aria-hidden />
+            <Link href={COMPARE_PATH} className={BTN_PRIMARY + " min-h-12 px-5 text-sm"}>
+              مقایسهٔ هزینهٔ کافه‌ها <ArrowLeftIcon className="size-4" aria-hidden />
             </Link>
-            <Link href={BUDGET_PATH} className="inline-flex min-h-11 items-center text-sm font-bold underline decoration-mint/60 underline-offset-8 hover:text-mint">
-              نمونهٔ حساب دونفره
+            <Link href={GUIDE_PATH} className="inline-flex min-h-11 items-center text-sm font-bold underline decoration-mint/60 underline-offset-8 hover:text-mint">
+              انتخاب کافه در گلسار
             </Link>
           </div>
         </div>
@@ -52,7 +52,7 @@ export function CafeHome() {
           </p>
         </div>
         <Link href="/for-business" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-mint/40 px-6 text-sm font-bold text-mint hover:bg-mint/10">
-          راهنمای معرفی کافه <ArrowLeftIcon className="size-4" aria-hidden />
+          فرم معرفی کافه <ArrowLeftIcon className="size-4" aria-hidden />
         </Link>
       </section>
     </Container>

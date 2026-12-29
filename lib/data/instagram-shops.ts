@@ -170,6 +170,7 @@ export async function getShopByHandle(
     `)
     .eq("business_id", b.id)
     .eq("status", "published")
+    .eq("origin_kind", "first_party")
     .order("created_at", { ascending: false });
 
   if (rError) {
@@ -213,6 +214,7 @@ export async function getShopByHandle(
     return {
       id: r.id,
       user: {
+        id: r.author?.id,
         name: author.display_name,
         initial: author.display_name.charAt(0) || "ک",
         color: author.avatar_color || "#3B82F6",

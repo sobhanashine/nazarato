@@ -16,7 +16,7 @@ type SearchParams = Promise<{ page?: string }>;
 export const metadata: Metadata = {
   title: "نظرات کاربران – نظراتو",
   description:
-    "آخرین نظرات، نقدها و تجربه‌های واقعی کاربران از خرید آنلاین از وب‌سایت‌ها و فروشگاه‌های اینستاگرام.",
+    "تجربه‌های دست‌اول کاربران نظراتو دربارهٔ کسب‌وکارهای فهرست عمومی.",
 };
 
 function reviewsPageHref(page: number): string {
@@ -30,7 +30,7 @@ export default async function ReviewsPage({
 }) {
   const { page: pageParam } = await searchParams;
 
-  const parsed = pageParam ? parseInt(pageParam, 10) : 1;
+  const parsed = typeof pageParam === "string" && /^[1-9]\d{0,4}$/.test(pageParam) ? Number(pageParam) : 1;
   const page = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
   const limit = 12;
 
@@ -83,14 +83,14 @@ export default async function ReviewsPage({
 
       <PageBanner
         title="آخرین نظرات کاربران"
-        subtitle="جدیدترین تجربه‌های واقعی خریداران از وب‌سایت‌ها و فروشگاه‌های اینستاگرامی."
+        subtitle="اینجا تجربه‌های دست‌اول را بعد از بررسی و انتشار نشان می‌دهیم."
       />
 
       <Container>
         <main className="pb-20 lg:pb-32">
           {/* Section title */}
           <h2 className="mb-8 text-[18px] sm:text-[20px] font-black text-strong">
-            جدیدترین نظرات از همه‌ی کسب‌وکارها
+            تجربه‌های منتشرشده
           </h2>
 
           {/* Reviews grid or empty state */}
@@ -158,18 +158,17 @@ export default async function ReviewsPage({
               </span>
               <div className="flex flex-col gap-1.5">
                 <h4 className="text-[17px] font-black text-strong">
-                  هنوز نظری ثبت نشده!
+                  هنوز نظری برای نمایش نداریم
                 </h4>
                 <p className="max-w-[40ch] text-[13px] leading-[1.9] text-muted">
-                  اولین نفری باش که تجربه‌ات از یک خرید را با بقیه به اشتراک
-                  می‌گذاری.
+                  برای انتخاب کافه می‌توانی از راهنمای گلسار و حساب میز کمک بگیری.
                 </p>
               </div>
               <Link
-                href="/write-review"
+                href="/blog/golsar-cafe-guide"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-[#06231b] bg-[linear-gradient(135deg,#5BE6B2_0%,#3FBF92_100%)] hover:shadow-[0_0_20px_rgba(91,230,178,0.4)] transition-all duration-300 transform hover:-translate-y-0.5"
               >
-                اولین نظر را بنویس
+                راهنمای انتخاب کافه
               </Link>
             </div>
           )}

@@ -20,7 +20,7 @@ describe("publication boundaries", () => {
     try {
       vi.resetModules();
       const site = await import("./site");
-      expect(site.indexablePaths).toEqual(["/", "/about", "/contact", "/for-business"]);
+      expect(site.indexablePaths).toEqual(["/", "/about", "/contact", "/for-business", "/compare-cafes"]);
       expect(site.publicMetadata(BUDGET_PATH, "آزمایش", "متن").robots).toMatchObject({ index: false });
     } finally {
       vi.unstubAllEnvs();
