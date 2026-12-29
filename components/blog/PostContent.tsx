@@ -3,27 +3,22 @@ import type { BlogPost, ContentBlock } from "@/lib/data/blog-posts";
 import { BlogMeta } from "@/components/blog/BlogMeta";
 import { Container } from "@/components/ui/Container";
 import { TAG_BADGE } from "@/components/ui/styles";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  TwitterIcon,
-} from "@/components/icons";
-
-const socBtnLight =
-  "flex items-center justify-center w-10 h-10 rounded-full text-muted transition-colors duration-200 hover:bg-glass-hover hover:text-mint";
+import Link from "next/link";
+import { CafeBudget } from "./CafeBudget";
+import { CopyGuide } from "./CopyGuide";
+import { BUDGET_PATH, SITE_URL } from "@/lib/site";
 
 function Block({ block }: { block: ContentBlock }) {
   switch (block.type) {
     case "subhead":
       return (
-        <h4 className="text-[1.0625rem] leading-[1.75] font-semibold text-strong mb-2 md:mb-4">
+        <h2 className="mb-3 mt-10 text-xl font-black leading-9 text-strong sm:text-2xl">
           {block.text}
-        </h4>
+        </h2>
       );
     case "paragraph":
       return (
-        <p className="text-base font-normal leading-[2] text-muted md:text-[1.0625rem] md:leading-[1.85]">
+        <p className="text-base font-normal leading-[2.1] text-[#c5cfdd] md:text-[1.1rem]">
           {block.text}
         </p>
       );
@@ -103,61 +98,34 @@ function Block({ block }: { block: ContentBlock }) {
 }
 
 export function PostContent({ post }: { post: BlogPost }) {
-  const paragraphBlocks = post.content.filter(
-    (b) => b.type === "subhead" || b.type === "paragraph",
-  );
-  const restBlocks = post.content.filter(
-    (b) => b.type !== "subhead" && b.type !== "paragraph",
-  );
-
+  const path = "/blog/" + post.slug;
   return (
-    <>
-      <Container className="mb-8 md:mb-12">
-        <h2 className="text-[1.6rem] font-extrabold text-strong leading-[1.35] mb-4 -tracking-[0.02em] md:text-[2.1rem] lg:mb-6">
+    <Container>
+      <article className="mx-auto max-w-[740px] pb-5 pt-4 sm:pt-10">
+        <h1 className="mb-5 text-[1.8rem] font-black leading-[1.5] text-strong sm:text-[2.35rem]">
           {post.title}
-        </h2>
+        </h1>
         <BlogMeta post={post} />
-      </Container>
-
-      <Container>
-        <div className="relative w-full h-80 rounded-[1.25rem] overflow-hidden mb-8 border border-glass-border shadow-[var(--shadow-lg)] md:h-auto md:aspect-[16/7] md:mb-12">
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            priority
-            sizes="(min-width: 1024px) 1200px, 100vw"
-            className="object-cover"
-          />
-        </div>
-      </Container>
-
-      <Container className="mb-8 [&>p+p]:mt-6">
-        {paragraphBlocks.map((b, i) => <Block key={i} block={b} />)}
-      </Container>
-
-      {restBlocks.map((b, i) => <Block key={i} block={b} />)}
-
-      <Container>
-        <div className="flex flex-col gap-4 py-6 border-t border-b border-glass-border mb-12 lg:flex-row lg:justify-between lg:items-center lg:gap-0 lg:py-8 lg:mb-16 lg:w-5/6 lg:mx-auto">
-          <div className="flex flex-col items-center gap-4 md:flex-row md:gap-8">
-            <p className="text-[15px] font-medium leading-[1.75] text-strong">
-              این مطلب‌رو برای بقیه بفرست!
-            </p>
-            <div className="flex gap-[0.2rem]">
-              <a href="#" className={socBtnLight} aria-label="اینستاگرام"><InstagramIcon /></a>
-              <a href="#" className={socBtnLight} aria-label="توییتر"><TwitterIcon /></a>
-              <a href="#" className={socBtnLight} aria-label="فیسبوک"><FacebookIcon /></a>
-              <a href="#" className={socBtnLight} aria-label="لینکدین"><LinkedInIcon /></a>
-            </div>
+        <p className="my-7 text-lg leading-9 text-strong">{post.excerpt}</p>
+        {!post.reviewedOn && (
+          <div className="relative mb-8 aspect-[16/7] overflow-hidden rounded-3xl">
+            <Image src={post.image} alt="" fill sizes="(min-width: 800px) 740px, 100vw" className="object-cover" />
           </div>
-          <div className="flex flex-wrap items-center gap-2 mx-auto w-fit md:mx-0">
-            {post.tags.map((t) => (
-              <span key={t} className={TAG_BADGE}>{t}</span>
-            ))}
-          </div>
+        )}
+        {path === BUDGET_PATH && <CafeBudget />}
+        <div className="[&>p+p]:mt-5">
+          {post.content.map((block, i) => <Block key={i} block={block} />)}
         </div>
-      </Container>
-    </>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-y border-glass-border py-5">
+          <CopyGuide url={SITE_URL + path} />
+          <Link href="/contact" className="inline-flex min-h-11 items-center text-sm text-mint underline underline-offset-8">
+            پیشنهاد اصلاح راهنما
+          </Link>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {post.tags.map(tag => <span key={tag} className={TAG_BADGE}>{tag}</span>)}
+        </div>
+      </article>
+    </Container>
   );
 }

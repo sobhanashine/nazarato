@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { BUDGET_PATH } from "@/lib/site";
+import { SearchIcon, ChatBubbleIcon } from "@/components/icons";
 import { usePathname } from "next/navigation";
 import { useReviewSheet } from "@/components/review/ReviewSheetProvider";
 
@@ -43,7 +45,13 @@ function IconPen() {
   );
 }
 
-const tabs: Tab[] = [
+const earlyAccess = process.env.NODE_ENV !== "development";
+const tabs: Tab[] = earlyAccess ? [
+  { href: "/", label: "خانه", icon: <IconHome /> },
+  { href: "/blog", label: "راهنماها", icon: <IconGrid /> },
+  { href: "/search", label: "جستجو", icon: <SearchIcon /> },
+  { href: "/contact", label: "تماس", icon: <ChatBubbleIcon /> },
+] : [
   { href: "/", label: "خانه", icon: <IconHome /> },
   { href: "/categories", label: "دسته‌ها", icon: <IconGrid /> },
   { href: "/saved", label: "ذخیره", icon: <IconBookmark /> },
@@ -85,7 +93,11 @@ export function MobileTabBar() {
           );
         })}
 
-        <button
+        {earlyAccess ? (
+          <Link href={BUDGET_PATH} aria-label="حساب میز" className="-mt-5 grid h-14 w-14 place-content-center rounded-full bg-mint text-center text-xs font-black leading-4 text-[#06231b] ring-4 ring-[#0a0d16]">
+            حساب<br />میز
+          </Link>
+        ) : <button
           type="button"
           onClick={() => openReviewSheet()}
           className="relative w-14 h-14 -mt-6 grid place-items-center rounded-full bg-[linear-gradient(135deg,#5BE6B2_0%,#7B89FF_100%)] text-[#06231b] shadow-[0_12px_30px_-6px_rgba(91,230,178,0.7),0_0_0_4px_rgba(10,13,22,0.8),inset_0_1px_0_rgba(255,255,255,0.45)] transition-[transform,filter] duration-200 active:scale-95 hover:brightness-105"
@@ -98,7 +110,7 @@ export function MobileTabBar() {
           <span className="inline-flex [&_svg]:w-[22px] [&_svg]:h-[22px]" aria-hidden>
             <IconPen />
           </span>
-        </button>
+        </button>}
 
         {tabs.slice(2).map((t) => {
           const active = isActive(t.href);

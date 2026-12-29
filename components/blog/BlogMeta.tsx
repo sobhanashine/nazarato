@@ -16,7 +16,7 @@ export function BlogMeta({ post }: { post: BlogPost }) {
         <span className={metaText}>{post.author.name}</span>
       </div>
       <span className={metaText}>{post.category}</span>
-      <span className={`${metaText} tabular-nums`}>{post.date}</span>
+      <span className={`${metaText} tabular-nums`}>{post.reviewedOn && "بازبینی "}{post.date}</span>
     </div>
   );
 }

@@ -1,3 +1,6 @@
+import { publicMetadata, SITE_URL } from "@/lib/site";
+import { StructuredData } from "@/components/ui/StructuredData";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -62,10 +65,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await loadPost(slug);
   if (!post) return { title: "بلاگ – نظراتو" };
-  return {
-    title: `${post.title} – نظراتو`,
-    description: post.excerpt,
-  };
+  return publicMetadata("/blog/" + slug, post.title + " | نظراتو", post.excerpt, true);
 }
 
 export default async function BlogPostPage({
@@ -75,7 +75,24 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   const [post, pool] = await Promise.all([loadPost(slug), loadPool()]);
-  if (!post) notFound();
+  if (!post) {
+    // Preserve inbound links to retired demo material without serving sample claims.
+    if (!isWpEnabled && ["importance-of-customer-reviews", "best-iranian-brands-1403"].includes(slug)) {
+      return (
+        <>
+          <Header />
+          <Container>
+            <main className="py-24 text-center">
+              <h1 className="text-2xl font-black">این مطلب آزمایشی از دسترس خارج شده است</h1>
+              <Link href="/blog" className="mt-6 inline-flex min-h-11 items-center text-mint">راهنماهای تازهٔ نظراتو</Link>
+            </main>
+          </Container>
+          <Footer />
+        </>
+      );
+    }
+    notFound();
+  }
 
   const related = getRelatedPosts(pool, post.slug, 3);
 
@@ -86,12 +103,20 @@ export default async function BlogPostPage({
         <Breadcrumb
           items={[
             { label: "خانه", href: "/" },
-            { label: "بلاگ", href: "/blog" },
+            { label: "راهنماها", href: "/blog" },
             { label: post.title },
           ]}
         />
       </Container>
-      <PostContent post={post} />
+      <main>
+        {!isWpEnabled && <StructuredData data={{
+          "@type": "Article", headline: post.title, description: post.excerpt,
+          inLanguage: "fa-IR", mainEntityOfPage: SITE_URL + "/blog/" + post.slug,
+          dateModified: post.reviewedOn,
+          author: { "@type": "Organization", name: post.author.name, url: SITE_URL + "/about" },
+        }} />}
+        <PostContent post={post} />
+      </main>
       <Container>
         <RelatedPosts posts={related} />
       </Container>

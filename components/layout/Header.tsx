@@ -1,11 +1,18 @@
 import Link from "next/link";
+import { BUDGET_PATH } from "@/lib/site";
 import { HeaderAuth } from "@/components/layout/HeaderAuth";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
 import { Container } from "@/components/ui/Container";
 
 // Desktop top-nav — kept short to fit the pill.
-const navItems = [
+const earlyAccess = process.env.NODE_ENV !== "development";
+const navItems = earlyAccess ? [
+  { href: "/blog", label: "راهنماها" },
+  { href: "/search", label: "جستجو" },
+  { href: "/about", label: "درباره ما" },
+  { href: "/contact", label: "تماس" },
+] : [
   { href: "/chat", label: "دستیار هوشمند" },
   { href: "/blog", label: "بلاگ" },
   { href: "/categories", label: "دسته‌بندی‌ها" },
@@ -16,7 +23,11 @@ const navItems = [
 // Mobile hamburger menu — has room for every primary page, so it also
 // surfaces جستجو, نوشتن نظر, and the owner-acquisition page (which desktop
 // reaches via the hero / tab bar / standalone header CTA).
-const mobileNavItems = [
+const mobileNavItems = earlyAccess ? [
+  { href: BUDGET_PATH, label: "حساب میز" },
+  ...navItems,
+  { href: "/for-business", label: "معرفی کافه" },
+] : [
   { href: "/search", label: "جستجو" },
   { href: "/write-review", label: "نوشتن نظر" },
   { href: "/chat", label: "گفتگو با هوش مصنوعی" },
@@ -90,7 +101,9 @@ export function Header() {
               </svg>
               برای کسب‌وکارها
             </Link>
-            <HeaderAuth />
+            {earlyAccess ? (
+              <Link href={BUDGET_PATH} className="hidden min-h-11 items-center rounded-full bg-mint px-5 text-sm font-bold text-[#06231b] md:inline-flex">حساب میز</Link>
+            ) : <HeaderAuth />}
             <MobileMenu items={mobileNavItems} />
           </div>
         </Container>

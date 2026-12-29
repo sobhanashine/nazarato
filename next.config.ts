@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import reviewed from "./lib/indexable.json";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 
@@ -21,14 +22,28 @@ function wpImagePattern() {
   }
 }
 
+// Exact paths only. A draft child or a similar slug must still receive noindex.
+const publicPaths = reviewed.filter(path => path !== "/" && (!process.env.WP_API_URL || !path.startsWith("/blog")))
+  .map(path => {
+    if (!/^\/[a-z0-9/-]+$/.test(path)) throw new Error("Invalid reviewed path: " + path);
+    return path.slice(1);
+  }).join("|");
+
 const nextConfig: NextConfig = {
   async redirects() {
-    return ["www.nazarato.ir", "nazarato.sobhan-ashineh1.workers.dev"].map(host => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
-      destination: "https://nazarato.ir/:path*",
-      permanent: true,
-    }));
+    // OpenNext left the literal /:path* in the destination on root requests.
+    const aliases = ["www.nazarato.ir", "nazarato.sobhan-ashineh1.workers.dev"];
+    return [
+      // Repair cached 308 destinations from the old alias rule.
+      { source: "/\\:path\\*", destination: "https://nazarato.ir/", permanent: true },
+      ...aliases.flatMap(host => {
+        const has = [{ type: "host" as const, value: host.replaceAll(".", "\\.") }];
+        return [
+          { source: "/", has, destination: "https://nazarato.ir/", permanent: true },
+          { source: "/:path+", has, destination: "https://nazarato.ir/:path+", permanent: true },
+        ];
+      }),
+    ];
   },
   turbopack: {
     root: projectRoot,
@@ -42,7 +57,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path+",
+        source: `/:path((?!(?:${publicPaths})$).+)`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {

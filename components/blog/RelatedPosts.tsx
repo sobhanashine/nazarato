@@ -71,7 +71,9 @@ function RelatedCard({ post }: { post: BlogPost }) {
         focus-visible:outline focus-visible:outline-2 focus-visible:outline-mint focus-visible:outline-offset-2
       "
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden">
+      {post.reviewedOn ? (
+        <span className="px-5 pt-5 text-sm font-bold text-mint">{post.tags.join(" · ")}</span>
+      ) : <div className="relative w-full aspect-[16/10] overflow-hidden">
         <Image
           src={post.image}
           alt=""
@@ -83,7 +85,7 @@ function RelatedCard({ post }: { post: BlogPost }) {
         <span className="absolute top-3 right-3 text-[11px] font-medium text-mint bg-[rgba(6,8,15,0.7)] border border-mint/30 backdrop-blur-sm rounded-full px-2.5 py-1">
           {post.category}
         </span>
-      </div>
+      </div>}
       <div className="px-4 pb-4 flex flex-col gap-2 min-h-[88px]">
         <h3 className="text-[15px] font-semibold leading-[1.55] text-strong line-clamp-2 group-hover:text-mint transition-colors duration-200">
           {post.title}

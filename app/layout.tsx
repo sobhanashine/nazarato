@@ -30,8 +30,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: { index: false, follow: true },
-  title: "نظراتو – بهترین نظرات کسب‌وکارها",
-  description: "بهترین نظرات کسب‌وکارها در نظراتو",
+  title: "نظراتو | راهنمای انتخاب کافه در رشت",
+  description: "راهنمای انتخاب کافه و خواندن تجربه‌های مشتریان در نظراتو",
   applicationName: "نظراتو",
   appleWebApp: {
     capable: true,

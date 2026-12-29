@@ -22,7 +22,7 @@ export function LocalDiscovery({ query, categories, home = false }: { query: Sea
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-[17px] font-extrabold text-strong">کسب‌وکارهای محدوده‌ات را پیدا کن</h2>
-          <p className="mt-1 text-[13px] leading-7 text-muted">محدودهٔ شروع: رشت و گلسار؛ دسته را انتخاب کن و فهرست را ببین.</p>
+          <p className="mt-1 text-[13px] leading-7 text-muted">{categories.length === 0 ? "فهرست این محدوده در حال بررسی است. می‌توانی محدوده را عوض کنی." : "محدوده و دسته را انتخاب کن تا فهرست را ببینی."}</p>
         </div>
         <label className="flex shrink-0 items-center gap-3 text-[13px] text-muted">
           محدوده
