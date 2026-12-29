@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>تصویر لینک‌های نظراتو</title>
+<style>
+  body{max-width:1180px;margin:2rem auto;padding:0 12px;color:#faf9ef;background:#0a0e18;font:17px/2 Tahoma,sans-serif}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px}
+  canvas{max-width:100%;display:block} a{font:16px/2 Arial;color:#5be6b2;direction:ltr}
+</style>
+<label>فایل قلم فارسی وزیرمتن متغیر را انتخاب کن. <input id="font" type="file" accept=".woff2,.ttf"></label>
+<p id="status" role="status">برای ذخیرهٔ هر تصویر روی آن کلیک کن.</p>
+<main></main>
+<script type="module">
+// Offline artwork source. Use the Arabic Vazirmatn variable font from the site build.
+// Download the JPEGs into public/share. No visitor content or requests are involved.
+const cards = [
+  ["home", "کافه‌گردی در رشت", "چقدر خرج دارد؟", "حساب میز با قیمت‌های منو", "bill"],
+  ["compare-cafes", "کدام کافه", "به بودجه‌ات می‌خورد؟", "مقایسهٔ هزینه و سهم هر نفر", "pair"],
+  ["for-business", "کافه‌ات را در رشت", "معرفی کن", "نام و نشانی شعبه برای بررسی", "pin"],
+  ["blog-golsar-cafe-guide", "قرار دونفره در", "گلسار رشت", "پیش از رزرو میز چه بپرسیم؟", "pin"],
+  ["blog-rasht-cafe-budget", "حساب دو نفر", "در کافه‌های رشت", "جمع سفارش و سهم هر نفر", "bill"],
+  ["blog", "راهنمای", "کافه‌گردی در رشت", "از انتخاب میز تا خواندن نظرها", "pair"],
+  ["blog-complete-guide-to-online-reviews", "نظرها دربارهٔ کافه", "چرا فرق دارند؟", "زمان، شعبه و هدف مراجعه", "note"],
+  ["blog-how-to-write-a-useful-review", "از تجربهٔ کافه", "چه بنویسیم؟", "جزئیاتی که برای دیگران مفیدند", "note"],
+  ["blog-how-to-choose-the-best-business", "بین چند گزینه", "چطور انتخاب کنیم؟", "راهنمای مقایسهٔ کسب‌وکارها", "pair"],
+  ["about", "دربارهٔ نظراتو", "از رشت شروع کردیم", "اطلاعات کافه‌ها از کجا می‌آید؟", "pin"],
+  ["contact", "تماس با نظراتو", "اصلاح اطلاعات", "پیشنهاد، بازبینی یا درخواست حذف", "note"],
+];
+const main = document.querySelector("main");
+const mint = "#65f0bf", lilac = "#aaafff", cream = "#fff4df", ink = "#0a1120";
+function draw(canvas, [, first, second, subtitle, style]) {
+  const c = canvas.getContext("2d", {alpha:false});
+  const path = (d, color) => { c.fillStyle=color; c.fill(new Path2D(d)); };
+  function disc(x,y,r,color) {
+    c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=color; c.fill();
+  }
+  function line(d,color,width) {
+    c.strokeStyle=color; c.lineWidth=width; c.lineCap="round"; c.stroke(new Path2D(d));
+  }
+  function place(x,y,rotation,size,paint) {
+    c.save(); c.translate(x,y); c.rotate(rotation); c.scale(size,size); paint(); c.restore();
+  }
+  function cup(x,y,angle,size,color) {
+    place(x,y,angle,size,()=>{
+      disc(7,15,144,"#03081977"); disc(0,0,143,color); disc(0,0,134,"#ffffff38");
+      disc(0,0,116,"#15163325"); disc(1,6,104,"#060a2066");
+      line("M80 -16 C151 -31 150 35 80 16",cream,17);
+      disc(0,0,98,cream); disc(0,0,85,"#743f29"); disc(2,2,80,"#bc6937");
+      disc(5,6,71,"#da9256");
+      line("M-66 -20 A70 70 0 0 1 43 -53","#f8b86c",4);
+      line("M63 30 A70 70 0 0 1 -33 62","#f8b86c",5);
+      place(0,2,-angle-.3,1,()=>{
+        path("M0 56 C-14 40 -62 20 -56 -15 C-45 12 -23 2 0 27 C23 2 45 12 56 -15 C62 20 14 40 0 56",cream);
+        path("M0 20 C-67 -12 -38 -57 -13 -44 Q-4 -40 0 -33 C20 -72 80 -25 0 20",cream);
+        path("M0 -7 Q-4 23 -4 28 L0 68 Q6 45 0 -7","#fffaf0");
+      });
+      for(const [x,y,r] of [[-60,1,3],[51,36,3],[59,29,2],[9,-61,2],[-39,-54,2]]) disc(x,y,r,cream);
+    });
+  }
+  function paper(receipt) {
+    place(223,265,-.27,1,()=>{
+      let shape="M-108 -139 H108 V139";
+      if(receipt) for(let x=108;x>-108;x-=24) shape+=" l-12 -12 -12 12";
+      path(shape+" H-108 Z",receipt?cream:lilac);
+      if(receipt) {
+        line("M-72 -90 H-11 M-72 -47 H-29 M-72 -11 H-21 M-72 26 H-42 M41 -47 H73 M41 -11 H73 M41 26 H73",ink,8);
+        line("M-70 62 H70",ink,3); line("M-70 92 H-17 M48 92 H70",ink,10);
+      } else {
+        path("M-72 -50 L-72 -73 Q-72 -100 -44 -100 V-88 Q-57 -86 -57 -75 H-44 V-50 Z M-29 -50 V-73 Q-29 -100 -1 -100 V-88 Q-14 -86 -14 -75 H-1 V-50 Z",ink);
+        line("M-72 -8 H64 M-72 24 H39 M-72 56 H57 M-72 88 H-14",ink,9);
+      }
+    });
+  }
+  const bg=c.createRadialGradient(195,309,10,321,312,640);
+  bg.addColorStop(0,"#263060"); bg.addColorStop(.58,"#121c32"); bg.addColorStop(1,ink);
+  c.fillStyle=bg; c.fillRect(0,0,1200,630);
+  for (const r of [233,268,306,346,390,440]) {
+    c.beginPath(); c.arc(276,318,r,0,Math.PI*2); c.lineWidth=1.5; c.strokeStyle="#b3c9ff1e"; c.stroke();
+  }
+  if (style==="pair") {
+    cup(203,227,3.8,1.04,lilac); cup(386,408,.7,.92,mint);
+  } else if(style==="pin") {
+    line("M65 382 C126 410 94 470 157 490 S203 408 292 449 S416 531 488 429","#afbbff",7);
+    disc(66,382,12,cream);
+    place(402,198,.17,1,()=>{
+      path("M0 139 Q-90 37 -90 -3 A90 90 0 0 1 90 -3 Q90 37 0 139",lilac);
+      disc(0,-4,40,ink); disc(0,-4,17,cream);
+    });
+    cup(219,318,2.4,1,mint);
+  } else {
+    paper(style==="bill");
+    cup(373,389,.76,1.08,mint);
+  }
+  for(const [x,y,r] of [[447,92,19],[91,447,17],[426,118,7],[156,534,7],[518,256,11]]) {
+    place(x,y,0,r,()=>path("M0 -1 Q.1 -.1 1 0 Q.1 .1 0 1 Q-.1 .1 -1 0 Q-.1 -.1 0 -1",cream));
+  }
+  c.direction="rtl"; c.textAlign="right";
+  function label(text,x,y,size,weight,color,max) {
+    for (;size>=28;size--) {
+      c.font=weight+" "+size+"px Vazir";
+      if(c.measureText(text).width<=max) break;
+    }
+    if (size<28) throw Error(text);
+    c.fillStyle=color; c.fillText(text,x,y);
+  }
+  place(1044,69,0,1.95,()=>{
+    const brand=c.createLinearGradient(0,0,40,40);
+    brand.addColorStop(0,mint); brand.addColorStop(1,"#7b89ff");
+    path("M8 6h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H17l-6 5a1 1 0 0 1-1.6-.8V30H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z",brand);
+    path("M20 12.2l2.18 4.42 4.88.71-3.53 3.44.83 4.86L20 23.34l-4.36 2.29.83-4.86-3.53-3.44 4.88-.71L20 12.2Z",ink);
+  });
+  label("نظراتو",1036,123,42,900,"white",175);
+  label(first,1116,257,82,900,"#fafbfd",548);
+  label(second,1116,363,82,900,mint,548);
+  label(subtitle,1116,452,38,600,"#d4dcf0",548);
+  line("M1109 533 H1064",mint,5);
+  c.direction="ltr"; c.font="bold 28px Arial"; c.fillStyle="#a9b5cf"; c.fillText("nazarato.ir",1045,542);
+}
+async function render(bytes) {
+  const font=await new FontFace("Vazir",bytes,{weight:"100 900"}).load();
+  document.fonts.add(font);
+  main.replaceChildren();
+  for (const card of cards) {
+    const canvas=document.createElement("canvas");
+    canvas.width=1200;canvas.height=630;
+    draw(canvas,card);
+    const link=document.createElement("a");
+    link.href=canvas.toDataURL("image/jpeg",.94);
+    link.download=card[0]+".jpg"; link.append(canvas,link.download); main.append(link);
+  }
+}
+document.querySelector("#font").onchange=async e=>{
+  const file=e.target.files[0]; if(!file) return;
+  try { await render(await file.arrayBuffer()); }
+  catch { document.querySelector("#status").textContent="رسم تصویر کامل نشد. قلم را بررسی کن."; }
+};
+</script>
+</html>
