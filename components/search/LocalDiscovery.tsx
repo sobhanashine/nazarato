@@ -13,7 +13,9 @@ function rememberArea(area: SearchArea) {
   } catch { /* Explicit links keep working when preference storage is disabled. */ }
 }
 
-export function LocalDiscovery({ query, categories, home = false }: { query: SearchQuery; categories: string[]; home?: boolean }) {
+export function LocalDiscovery({ query, categories, home = false, onAreaChange }: {
+  query: SearchQuery; categories: string[]; home?: boolean; onAreaChange?: (area: SearchArea) => void;
+}) {
   const [area, setArea] = useState(query.area);
   const router = useRouter();
   const quickCategories = [...new Set(["کافه", ...categories])].slice(0, 8);
@@ -32,7 +34,8 @@ export function LocalDiscovery({ query, categories, home = false }: { query: Sea
               const next = parseArea(event.target.value);
               if (!next) return;
               setArea(next); rememberArea(next);
-              if (home) router.refresh();
+              if (onAreaChange) onAreaChange(next);
+              else if (home) router.refresh();
               else router.push(searchHref(query, { area: next }), { scroll: false });
             }}>
             {AREAS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}

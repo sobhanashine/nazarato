@@ -18,6 +18,7 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
+import { usePublicBusinesses } from "@/components/search/usePublicBusinesses";
 import type { Business } from "@/lib/data/businesses";
 import { ReviewSheet, type LocalReviewPreview, type ReviewPrefill } from "./ReviewSheet";
 import { experienceKey, parseLocalExperience, submitLocalPreviewReview } from "@/lib/preview/golsar";
@@ -51,6 +52,8 @@ export function ReviewSheetProvider({
   const [prefill, setPrefill] = useState<ReviewPrefill | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
   const pathname = usePathname();
+  const useLivePicker = process.env.NODE_ENV !== "development" && !localPreview && !prefill;
+  const liveBusinesses = usePublicBusinesses(isOpen && useLivePicker);
   const [initialValue, setInitialValue] = useState<LocalReviewPreview["initialValue"]>();
 
   const submitLocal: LocalReviewPreview["submit"] = async (_previous, formData) => {
@@ -96,7 +99,7 @@ export function ReviewSheetProvider({
           isOpen={isOpen}
           onClose={close}
           prefill={prefill}
-          businesses={businesses}
+          businesses={useLivePicker ? liveBusinesses : businesses}
           localPreview={localPreview ? { initialValue, submit: submitLocal } : undefined}
         />
       )}

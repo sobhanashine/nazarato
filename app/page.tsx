@@ -10,7 +10,7 @@ import { ReviewSheetAutoOpen } from "@/components/review/ReviewSheetAutoOpen";
 import { Blog } from "@/components/sections/Blog";
 import { Categories } from "@/components/sections/Categories";
 import { ForBusinessCTA } from "@/components/sections/ForBusinessCTA";
-import { HeroSearch } from "@/components/sections/HeroSearch";
+import { HomeDiscovery } from "@/components/search/HomeDiscovery";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { HowToReview } from "@/components/sections/HowToReview";
@@ -26,28 +26,24 @@ export const metadata = publicMetadata("/",
 );
 
 export default async function HomePage() {
-  const { businesses, local } = await getDiscoveryCatalog();
-  const earlyAccess = process.env.NODE_ENV !== "development";
-  const area = await getPreferredArea();
-  const query = parseSearchParams({ area }, businesses);
-  const localBusinesses = businesses.filter(b => businessInArea(b, area));
-  if (earlyAccess) {
+  if (process.env.NODE_ENV !== "development") {
     return (
       <>
         <Header />
         <main>
           <StructuredData data={{ "@type": "WebSite", name: "نظراتو", url: SITE_URL + "/", inLanguage: "fa-IR" }} />
           <CafeHome />
-          <section className="mx-auto mt-10 grid max-w-2xl gap-5 px-5">
-            <HeroSearch businesses={localBusinesses} />
-            <LocalDiscovery key={area} query={query} categories={searchCategories(localBusinesses)} home />
-          </section>
+          <HomeDiscovery />
         </main>
         <Footer />
         <ReviewSheetAutoOpen />
       </>
     );
   }
+  const { businesses, local } = await getDiscoveryCatalog();
+  const area = await getPreferredArea();
+  const query = parseSearchParams({ area }, businesses);
+  const localBusinesses = businesses.filter(b => businessInArea(b, area));
   return (
     <>
       <Header />
