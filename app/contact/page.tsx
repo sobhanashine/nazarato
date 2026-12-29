@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { publicMetadata } from "@/lib/site";
@@ -12,7 +13,7 @@ export default function ContactPage() {
       <div className="grid items-start gap-7 lg:grid-cols-[1.4fr_1fr]">
         <section id="cafe" className="scroll-mt-24 rounded-[1.75rem] border border-glass-border bg-glass p-6 sm:p-9">
           <h2 className="mb-2 text-xl font-black">فرم تماس</h2>
-          <p className="mb-6 text-sm leading-7 text-muted">نام، ایمیل و پیام لازم‌اند. برای معرفی کافه، نام شعبه، محله و لینک رسمی آن را بنویس.</p>
+          <p className="mb-6 text-sm leading-7 text-muted">نام، ایمیل و پیام لازم‌اند. برای معرفی شعبه و تعیین اجازهٔ نمایش از <Link href="/for-business#cafe" className="inline-flex min-h-11 items-center text-mint underline underline-offset-4">فرم معرفی کافه</Link> استفاده کن.</p>
           <ContactForm />
         </section>
         <aside className="space-y-3 rounded-3xl border border-mint/20 bg-mint/5 p-6 text-base leading-8 text-[#bdc8d6]">

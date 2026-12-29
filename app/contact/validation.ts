@@ -16,7 +16,11 @@ export type ContactValidation =
   | { ok: true; value: ContactInput }
   | { ok: false; error: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const CAFE_SUBJECT = "[cafe-intake/v1] معرفی شعبه برای بررسی";
+
+export function validEmail(email: string): boolean {
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 /** Coerce an unknown field to a trimmed string (never trust the client). */
 function asString(value: unknown): string {
@@ -38,8 +42,11 @@ export function validateContactInput(raw: unknown): ContactValidation {
   if (name.length < 2 || name.length > 80) {
     return { ok: false, error: "نام را به‌درستی وارد کن." };
   }
-  if (!EMAIL_RE.test(email) || email.length > 254) {
+  if (!validEmail(email)) {
     return { ok: false, error: "ایمیل معتبر نیست." };
+  }
+  if (subject.startsWith("[cafe-intake/")) {
+    return { ok: false, error: "برای معرفی کافه از فرم مخصوص شعبه استفاده کن." };
   }
   if (subject.length > 120) {
     return { ok: false, error: "موضوع خیلی طولانی است." };

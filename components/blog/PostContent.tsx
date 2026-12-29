@@ -6,7 +6,7 @@ import { TAG_BADGE } from "@/components/ui/styles";
 import Link from "next/link";
 import { CafeBudget } from "./CafeBudget";
 import { CopyGuide } from "./CopyGuide";
-import { BUDGET_PATH, SITE_URL } from "@/lib/site";
+import { BUDGET_PATH, COMPARE_PATH, GUIDE_PATH, SITE_URL } from "@/lib/site";
 
 function Block({ block }: { block: ContentBlock }) {
   switch (block.type) {
@@ -113,6 +113,11 @@ export function PostContent({ post }: { post: BlogPost }) {
           </div>
         )}
         {path === BUDGET_PATH && <CafeBudget />}
+        {(path === BUDGET_PATH || path === GUIDE_PATH) && (
+          <Link href={COMPARE_PATH} className="mt-5 inline-flex min-h-12 items-center rounded-full border border-mint/40 px-5 text-sm font-bold text-mint hover:bg-mint/10">
+            مقایسهٔ هزینهٔ دو یا سه کافه
+          </Link>
+        )}
         <div className="[&>p+p]:mt-5">
           {post.content.map((block, i) => <Block key={i} block={block} />)}
         </div>

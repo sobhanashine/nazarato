@@ -2,7 +2,7 @@
  * Contact-form persistence. The service-role client (bypasses RLS) is the only
  * thing allowed to touch `contact_submissions` — see migration 0013.
  */
-import type { ContactInput } from "@/app/contact/validation";
+import { CAFE_SUBJECT, type ContactInput } from "@/app/contact/validation";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
 /**
@@ -22,10 +22,9 @@ export async function insertContactSubmission(input: ContactInput): Promise<void
 
   if (error) {
     console.error("[contact] insert failed", {
-      route: "/contact",
-      emailDomain: input.email.split("@")[1] ?? "(none)",
+      route: input.subject === CAFE_SUBJECT ? "/for-business" : "/contact",
       messageLength: input.message.length,
-      error: error.message,
+      code: error.code,
     });
     throw new Error("contact submission insert failed");
   }

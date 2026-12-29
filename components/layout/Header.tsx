@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BUDGET_PATH } from "@/lib/site";
+import { BUDGET_PATH, COMPARE_PATH } from "@/lib/site";
 import { HeaderAuth } from "@/components/layout/HeaderAuth";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLink } from "@/components/layout/NavLink";
@@ -8,10 +8,10 @@ import { Container } from "@/components/ui/Container";
 // Desktop top-nav — kept short to fit the pill.
 const earlyAccess = process.env.NODE_ENV !== "development";
 const navItems = earlyAccess ? [
+  { href: COMPARE_PATH, label: "مقایسه" },
   { href: "/blog", label: "راهنماها" },
   { href: "/search", label: "جستجو" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس" },
+  { href: "/for-business", label: "معرفی کافه" },
 ] : [
   { href: "/chat", label: "دستیار هوشمند" },
   { href: "/blog", label: "بلاگ" },
@@ -26,7 +26,8 @@ const navItems = earlyAccess ? [
 const mobileNavItems = earlyAccess ? [
   { href: BUDGET_PATH, label: "حساب میز" },
   ...navItems,
-  { href: "/for-business", label: "معرفی کافه" },
+  { href: "/about", label: "درباره ما" },
+  { href: "/contact", label: "تماس" },
 ] : [
   { href: "/search", label: "جستجو" },
   { href: "/write-review", label: "نوشتن نظر" },

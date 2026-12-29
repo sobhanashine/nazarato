@@ -1,37 +1,34 @@
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
-import { BTN_PRIMARY } from "@/components/ui/styles";
 import { publicMetadata } from "@/lib/site";
+import { CafeIntake } from "./CafeIntake";
 
 export const metadata = publicMetadata("/for-business", "معرفی کافه در رشت برای بررسی | نظراتو",
-  "اگر صاحب یا نمایندهٔ کافه‌ای در رشت هستی، نام شعبه، نشانی عمومی و لینک منوی تاریخ‌دار را برای بررسی به نظراتو معرفی کن.");
-
-const steps = [
-  ["نام و نشانی شعبه", "نامی که روی تابلو نوشته شده، محله و نزدیک‌ترین تقاطع را بفرست. اگر چند شعبه داری، مشخص کن اطلاعات مربوط به کدام شعبه است."],
-  ["منبع و تاریخ منو", "لینک منوی رسمی یا صفحهٔ عمومی کافه و تاریخ آخرین تغییر را بنویس. واحد قیمت، هزینه‌های جداگانه و شرایط رزرو را مشخص کن."],
-  ["اجازهٔ استفاده", "سمت خودت را بنویس و مشخص کن کدام اطلاعات عمومی را می‌توانیم پس از بررسی نمایش بدهیم. فقط اطلاعاتی را بفرست که اختیار انتشارشان را داری."],
-];
+  "صاحب یا نمایندهٔ کافه‌ای در رشت هستی؟ نام شعبه، نشانی عمومی و لینک رسمی آن را بفرست و مشخص کن کدام اطلاعات می‌توانند بعد از بررسی منتشر شوند.");
 
 export default function BusinessPage() {
   return (
     <InfoPage label="برای کسب‌وکارها" title="کافه‌ات را در رشت معرفی کن"
-      intro="فهرست محلی نظراتو را از گلسار شروع کرده‌ایم. اگر صاحب کافه یا نمایندهٔ آن هستی، می‌توانی اطلاعات عمومی شعبه‌ات را برای بررسی بفرستی.">
-      <ol className="grid gap-4 md:grid-cols-3">
-        {steps.map(([title, text], index) => (
-          <li key={title} className="rounded-3xl border border-glass-border bg-glass p-6">
-            <span className="text-sm font-extrabold text-mint">{(index + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}</span>
-            <h2 className="mb-3 mt-4 text-xl font-black">{title}</h2>
-            <p className="leading-8 text-[#bdc8d6]">{text}</p>
-          </li>
-        ))}
-      </ol>
-      <section className="mt-10 max-w-3xl">
-        <h2 className="text-2xl font-black">بعد از ارسال چه می‌شود؟</h2>
-        <p className="my-5 leading-9 text-[#bdc8d6]">
-          پیام برای بررسی ثبت می‌شود. ارسال فرم به معنی انتشار یا تأیید مالکیت نیست و زمانی برای انتشار تعیین نشده. برای اصلاح یا حذف اطلاعات هم می‌توانی از همین فرم استفاده کنی. لطفاً تصویر مدرک هویتی، شمارهٔ شخصی یا اطلاعات مشتریان را نفرست.
-        </p>
-        <Link href="/contact#cafe" className={BTN_PRIMARY + " min-h-12 px-6 text-sm"}>فرم معرفی کافه</Link>
-      </section>
+      intro="فهرست محلی نظراتو را از گلسار شروع کرده‌ایم. اگر صاحب کافه یا نمایندهٔ آن هستی، اطلاعات شعبه‌ات را برای بررسی بفرست.">
+      <div id="cafe" className="grid scroll-mt-24 items-start gap-8 pb-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+        <CafeIntake />
+        <aside className="space-y-6 leading-8 text-[#c5cfdd]">
+          <section>
+            <h2 className="mb-2 text-xl font-black text-strong">بعد از ارسال چه می‌شود؟</h2>
+            <p>درخواست در صندوق خصوصی نظراتو ثبت می‌شود. برای انتشار، هویت شعبه، اختیار معرفی و درستی اطلاعات باید بررسی شوند. ارسال این فرم نشان تأیید مالکیت ایجاد نمی‌کند.</p>
+          </section>
+          <section>
+            <h2 className="mb-2 text-xl font-black text-strong">کدام اطلاعات دیده می‌شوند؟</h2>
+            <p>بعد از بررسی، فقط نام و نشانی عمومی می‌توانند در فهرست بیایند. لینک منو یا صفحهٔ رسمی را برای بررسی می‌گیریم و فقط با اجازهٔ جداگانه نمایش می‌دهیم. ایمیل تو خصوصی می‌ماند.</p>
+            <p className="mt-2">تصویر مدرک، شمارهٔ شخصی، لینک ورود و اطلاعات مشتریان را نفرست.</p>
+          </section>
+          <section>
+            <h2 className="mb-2 text-xl font-black text-strong">اصلاح یا پس گرفتن اجازه</h2>
+            <p>نام شعبه و موردی را که می‌خواهی اصلاح یا حذف شود، با همان ایمیل در فرم تماس بنویس.</p>
+            <Link href="/contact#cafe" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-mint underline underline-offset-8">درخواست اصلاح یا حذف اطلاعات</Link>
+          </section>
+        </aside>
+      </div>
     </InfoPage>
   );
 }
