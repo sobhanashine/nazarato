@@ -6,7 +6,7 @@ A Persian review and discovery platform for Iranian businesses and Instagram sho
 
 **[Website](https://nazarato.ir)** · **[Architecture](docs/PROJECT.md)** · **[Release readiness](docs/production-readiness.md)**
 
-> **Current stage:** an early public introduction. The homepage is the only page enabled for indexing. Production sign-in remains closed while real SMS delivery and per-challenge verification are completed; the repository contains the developing product beyond that public introduction.
+> The public site offers a [café budget calculator](https://nazarato.ir/blog/rasht-cafe-budget) and [Persian guides](https://nazarato.ir/blog) for planning a visit in Rasht. Prices come from the reader. Public profiles require approved sources and production sign-in remains closed until SMS verification is ready.
 
 ## Product and implementation
 

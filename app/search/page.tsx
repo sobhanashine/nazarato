@@ -2,6 +2,7 @@ import { getDiscoveryCatalog } from "@/lib/data/discovery";
 import { getPreferredArea } from "@/lib/local-area-server";
 import { businessInArea, areaLabel } from "@/lib/local-area";
 import { LocalDiscovery } from "@/components/search/LocalDiscovery";
+import { GUIDE_PATH } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
@@ -48,7 +49,7 @@ export async function generateMetadata({
 const fa = (n: number) => n.toLocaleString("fa-IR");
 
 const tabBase =
-  "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[13.5px] font-semibold transition-colors duration-200";
+  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-2 text-[13px] font-semibold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-[13.5px]";
 const tabIdle =
   "border-glass-border bg-glass text-muted hover:border-mint/40 hover:text-strong";
 const tabActive =
@@ -124,7 +125,7 @@ export default async function SearchPage({
 
           {/* Type tabs. */}
           <nav
-            className="mb-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mb-5 flex flex-wrap gap-2 pb-1"
             aria-label="نوع نتیجه"
           >
             {TYPE_TABS.map((t) => {
@@ -248,10 +249,12 @@ export default async function SearchPage({
                   </p>
                   <p className="mb-7 max-w-[42ch] text-[13px] leading-[1.8] text-muted">
                     {businesses.length === 0
-                      ? "فهرست عمومی کسب‌وکارها در حال آماده‌سازی است. به‌زودی اطلاعات واقعی اینجا اضافه می‌شود."
+                      ? "فهرست عمومی کسب‌وکارها در حال آماده‌سازی است. برای برنامه‌ریزی قرار می‌توانی از راهنما و حساب میز کمک بگیری."
                       : `در محدودهٔ ${areaLabel(query.area)} نتیجه‌ای برای این انتخاب نداریم. محدوده یا فیلترها را تغییر بده.`}
                   </p>
-
+                  <Link href={GUIDE_PATH} className="inline-flex min-h-11 items-center text-sm font-bold text-mint underline underline-offset-8">
+                    راهنمای انتخاب کافه در گلسار رشت
+                  </Link>
                 </div>
               )}
 

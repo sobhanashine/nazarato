@@ -13,8 +13,8 @@ non-trivial task starts by reading this file and ends by updating it.
 
 ### Framework
 
-- **Next.js 16.3.8** (App Router only — no `pages/` directory).
-- **React 19.2.4**.
+- **Next.js 16.5.3** (App Router only — no `pages/` directory).
+- **React 19.2.9**.
 - **TypeScript 5** with `strict: true`, `noEmit: true`. Path alias `@/*` → repo root (`tsconfig.json:21`).
 - **Tailwind CSS v4** via `@tailwindcss/postcss` (`postcss.config.mjs`). v4 syntax only — do not fall back to v3 patterns.
 - **ESLint 9** + `eslint-config-next`.
@@ -63,16 +63,17 @@ non-trivial task starts by reading this file and ends by updating it.
 
 ### Cloudflare Workers deployment
 
-- The existing Worker is `nazarato`; its Git integration deploys `main`. OpenNext 1.20.7 adapts the regular Next build, and Wrangler 4.145.0 uploads `.open-next/worker.js` plus ASSETS. Run `npm run build:cloudflare`, then `npm run preview:cloudflare`; `npm run deploy:cloudflare` builds and publishes. Dashboard build command is `npm run build:cloudflare`, deploy command is `npx wrangler deploy`.
+- The existing Worker is `nazarato`; its Git integration deploys `main`. OpenNext 1.21.2 adapts the regular Next build, and Wrangler 4.177.0 uploads `.open-next/worker.js` plus ASSETS. Run `npm run build:cloudflare`, then `npm run preview:cloudflare`; `npm run deploy:cloudflare` builds and publishes. Dashboard build command is `npm run build:cloudflare`, deploy command is `npx wrangler deploy`.
 - Dashboard variables are preserved with `keep_vars`. Supabase service-role and JWT signing key stay in Cloudflare Secrets. The alias to `cloudflare/runtime-env.mjs` prevents OpenNext from bundling `.env*` fallbacks into uploaded code; local Worker tests use ignored `.dev.vars`. See `docs/cloudflare-release.md` for settings and verification.
 - OTP start, resend, verification, and profile completion reject outside development. Public login remains closed until real SMS delivery and per-challenge verification are implemented. `GEMINI_API_KEY` is needed only for AI chat; missing configuration returns 503. Voice input is retired and `/api/transcribe` returns 410 without processing audio.
 
-### Public domain and early SEO
+### Public domain and editorial indexing
 
 - `nazarato.ir` is the canonical production domain. `wrangler.jsonc` declares the apex and `www` custom domains; `next.config.ts` redirects `www` and the known `workers.dev` alias to HTTPS apex while retaining path/query.
-- Only `/` is ready for indexing. It uses brand/canonical/social metadata from `lib/site.ts`; `app/sitemap.ts` includes that page only. `app/robots.ts` allows crawlers to read document-level directives while excluding `/api/`. Root metadata and the non-home `X-Robots-Tag` keep unfinished pages noindex, even if a child overrides metadata.
-- Category URL construction shared by server-rendered filter/pagination links and the client sort control lives in `lib/category-url.ts`; never execute a helper imported from a `"use client"` module in a Server Component. `node scripts/check-indexing.mjs <Worker URL>` checks document responses, noindex boundaries, canonical home, robots and the home-only sitemap in the actual Worker runtime.
-- The production homepage is an early-product introduction using the existing design; sample reviews, counts, ratings and inactive feature promises are excluded. Development retains the Golsar preview. No database records were modified. Expand indexing only after real catalog/content readiness; crawl permission is not proof of Google indexing. See `docs/domain-seo-launch.md`.
+- The production home uses `components/sections/CafeHome.tsx` for a browser-only menu calculator, original guides and a café introduction through the existing contact form. The earlier discovery controls remain available. No price feed, user budget storage or public login is required.
+- `lib/indexable.json` lists the reviewed production paths. `lib/site.ts` supplies canonical and social metadata. The sitemap and exact header exclusions omit the blog if an external WordPress source is enabled. Every other document inherits noindex and the HTTP noindex header. Review the content and the full rendered page before adding a URL.
+- Category URL construction shared by server-rendered filter/pagination links and the client sort control lives in `lib/category-url.ts`; never execute a helper imported from a `"use client"` module in a Server Component. `node scripts/check-indexing.mjs <Worker URL>` checks document responses, noindex boundaries, canonical links, robots, structured data and the reviewed sitemap in the actual Worker runtime.
+- The public launch excludes sample reviews, counts, ratings and inactive feature promises. Development retains the Golsar preview. No database records were modified. Expand indexing only after real catalog/content readiness; crawl permission is not proof of Google indexing. See `docs/domain-seo-launch.md`.
 
 ### Repository blog and optional WordPress
 
@@ -177,6 +178,7 @@ Each task appended by the `project-loop` skill. Newest first. One bullet per
 task: what shipped, where to look, and any new decision worth remembering.
 
 <!-- project-loop:changelog:start -->
+- **2026-12-29** — Added the Rasht café budget tool, five original guides and reviewed public information, repaired bare alias redirects and updated the runtime. Files: `components/blog/CafeBudget.tsx`, `lib/data/blog-posts.ts`, `lib/indexable.json`, `next.config.ts`, `scripts/check-indexing.mjs`, `docs/domain-seo-launch.md`. Verified 142 unit tests, 41 Worker checks and Dia mobile/desktop layouts. Catalog and authentication gates remain in force.
 - **2026-11-09** — Fixed category HTTP 500s caused by calling a client-module URL helper during server rendering; preserved the deliberate home-only indexing policy after content review. Files: `lib/category-url*`, `app/categories/[slug]/page.tsx`, `components/categories/CategoryDetailClient.tsx`, `scripts/check-indexing.mjs`, `docs/indexing-audit-2026-11-09.md`. Gates: 131 unit tests, TypeScript, lint, Cloudflare build, 28 Worker HTTP/indexing checks and unpublished-profile smoke checks pass. Authorized release and live evidence tracked at https://trello.com/c/ejnJS4mg; full GSC Examples/Validation awaits owner export.
 - **2026-10-02** — Fixed the Worker-only DYNAMIC_SERVER_USAGE failure on unpublished company profiles by removing static parameter generation from session-aware company/shop pages. Files: `app/company/[slug]/page.tsx`, `app/shop/[handle]/page.tsx`, `scripts/check-public-profiles.mjs`. The runtime regression failed with company HTTP 500 before the fix; both profile types now render branded not-found/noindex. Gates: 127 unit tests, TypeScript, lint, Cloudflare build, runtime smoke test and browser verification.
 - **2026-10-02** — Added explicit local area selection, remembered preference and one-click cafe discovery to the existing design; public search/profile supply now requires approved sources and eligible status with no sample fallback. Removed voice input and retired audio submissions with 410. Files: `lib/local-area*.ts`, `lib/data/discovery.ts`, `components/search/LocalDiscovery.tsx`, `app/{page,search/page}.tsx`, `components/review/ReviewSheet.tsx`, `app/api/transcribe/route.ts`. Gates: 127 tests, TypeScript, full lint, Cloudflare build, mobile/desktop discovery and text-review browser checks. Same Supabase, repository blog and remaining service inputs documented in `docs/production-readiness.md`.

@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/site";
+import { GuideLinks } from "@/components/blog/GuideLinks";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -12,16 +13,14 @@ import { blogPosts as fallbackPosts } from "@/lib/data/blog-posts";
 import type { BlogPost } from "@/lib/data/blog-posts";
 import { fetchPostsFromWp, isWpEnabled } from "@/lib/wp";
 
-export const metadata: Metadata = {
-  title: "بلاگ‌ها – نظراتو",
-  description: "بلاگ‌های نظراتو – راهنما، تحلیل و معرفی برندهای ایرانی",
-};
+export const metadata = publicMetadata("/blog", "راهنمای کافه‌گردی در رشت و خواندن نظرات | نظراتو",
+  "برای یک قرار در گلسار، هزینهٔ میز را با منو مقایسه کن، سؤال‌های پیش از رزرو را ببین و روش خواندن و نوشتن تجربهٔ مفید را یاد بگیر."
+);
 
 /** Posts per page on the blog listing. */
 const PAGE_SIZE = 5;
 
 async function loadPosts(): Promise<BlogPost[]> {
-  if (!isWpEnabled) return fallbackPosts;
   try {
     return await fetchPostsFromWp();
   } catch (err) {
@@ -42,6 +41,24 @@ export default async function BlogListPage({
 }: {
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
+  if (!isWpEnabled) {
+    return (
+      <>
+        <Header />
+        <Container>
+          <Breadcrumb items={[{ label: "خانه", href: "/" }, { label: "راهنماها" }]} />
+          <main className="mx-auto max-w-4xl py-6 sm:py-12">
+            <h1 className="text-3xl font-black leading-normal sm:text-4xl">راهنمای کافه‌گردی در رشت و خواندن نظرات</h1>
+            <p className="mb-9 mt-4 text-base leading-8 text-muted">
+              از برآورد هزینهٔ قرار تا نوشتن تجربهٔ شخصی. برای شروع، راهنمایی را انتخاب کن که به برنامه‌ات نزدیک‌تر است.
+            </p>
+            <GuideLinks posts={fallbackPosts} />
+          </main>
+        </Container>
+        <Footer />
+      </>
+    );
+  }
   const posts = await loadPosts();
   const { page: rawPage } = await searchParams;
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
@@ -55,7 +72,7 @@ export default async function BlogListPage({
       <Container>
         <Breadcrumb items={[{ label: "خانه", href: "/" }, { label: "بلاگ" }]} />
       </Container>
-      <PageBanner title="صفحه بلاگ!" subtitle="بلاگ‌هارو نگاه کن و ببین کدوم بدردت میخوره!" />
+      <PageBanner title="راهنماهای نظراتو" subtitle="مطالب و آموزش‌های نظراتو" />
 
       <Container>
         <div className="flex flex-col gap-8 mb-16 lg:flex-row-reverse lg:justify-between lg:gap-12 lg:mb-20">

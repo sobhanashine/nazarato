@@ -104,7 +104,7 @@ test.describe("Blog taxonomy", () => {
     // hides itself. To assert behavior we just confirm the page loads
     // and the first post renders.
     await expect(
-      page.getByRole("heading", { name: "صفحه بلاگ!" }),
+      page.getByRole("heading", { name: "راهنمای کافه‌گردی در رشت و خواندن نظرات" }),
     ).toBeVisible();
     // Pagination nav appears only when totalPages > 1. With 5 static posts
     // we get totalPages = 1, so the nav is intentionally absent — a

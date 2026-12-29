@@ -10,7 +10,7 @@ export function PostCard({ post }: { post: BlogPost }) {
 
   return (
     <article className={`${GLASS} flex flex-col gap-6 overflow-hidden`}>
-      <div className="relative w-full aspect-[4/3] overflow-hidden md:aspect-[2/1] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(180deg,transparent_60%,rgba(6,8,15,0.55))]">
+      {!post.reviewedOn && <div className="relative w-full aspect-[4/3] overflow-hidden md:aspect-[2/1] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(180deg,transparent_60%,rgba(6,8,15,0.55))]">
         <Image
           src={post.image}
           alt={post.title}
@@ -18,8 +18,8 @@ export function PostCard({ post }: { post: BlogPost }) {
           sizes="(min-width: 1024px) 600px, 100vw"
           className="object-cover"
         />
-      </div>
-      <div className="px-5 pb-7">
+      </div>}
+      <div className="px-5 pt-5 pb-7">
         <BlogMeta post={post} />
         <h5 className="text-xl font-semibold text-strong mb-2 leading-[1.5] -tracking-[0.01em]">
           {post.title}

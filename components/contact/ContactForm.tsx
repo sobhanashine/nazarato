@@ -134,10 +134,10 @@ export function ContactForm() {
         </div>
         <div className="space-y-2">
           <h3 className="text-[1.5rem] font-black tracking-tight text-white">
-            پیام شما ارسال شد
+            پیامت ثبت شد
           </h3>
           <p className="mx-auto max-w-[40ch] text-[15px] leading-[1.9] text-muted">
-            پیامت رسید. تیم پشتیبانی طی ۱ تا ۲ روز کاری جواب می‌دهد.
+            پیامت برای بررسی ثبت شد. در صورت نیاز از ایمیلی که وارد کردی برای پیگیری استفاده می‌کنیم.
           </p>
         </div>
         <button
